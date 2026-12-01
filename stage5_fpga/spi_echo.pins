@@ -1,0 +1,9 @@
+# Stage 5 SPI echo: MCU<->FPGA bus (same FPGA pads on Shrike Lite and Shrike-Fi).
+# FPGA pkg pin 3/4/5/6 = GPIO3..6 = pads (0,9) (0,10) (0,22) (0,23).
+set_clk clk W0
+set_io  clk_en   0 25
+set_io  spi_sck  GPIO3
+set_io  spi_ss_n GPIO4
+set_io  spi_mosi GPIO5
+set_io  spi_miso GPIO6
+set_io  LED      GPIO16

@@ -1,0 +1,6 @@
+.pio/
+backup/
+COMMANDS.md
+stage5_fpga/build/
+stage5_fpga/sim/a.out
+*.log
