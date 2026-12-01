@@ -27,9 +27,9 @@ command (`E` echo, `L` set LED, `T` toggle LED), MISO byte k = MOSI byte k-1 + 1
 
 ## Shrike-Fi FPGA loading
 
-The Arduino library's `ShrikeFlash::flash()` (vicharak-in/shrike_flash 1.1.0) leaves the Shrike-Fi's
-FPGA unconfigured: it does not call `reset()` and waits ~600 ms with SS low before the image
-(vicharak-in/shrike_flash#2). `stage5_fi` uses its own loader with the MicroPython timing
+The Arduino library's `ShrikeFlash::flash()` (Shrike library 1.1.0, vicharak-in/shrike_arduino) leaves the Shrike-Fi's
+FPGA unconfigured: after `reset()` it waits another 500 ms (~600 ms in all) with SS low before the
+image (vicharak-in/shrike_arduino#1). `stage5_fi` uses its own loader with the MicroPython timing
 (SS/EN/PWR low 100 ms, EN/PWR high, 100 ms, SS pulse, stream at 1.6 MHz, SS high). If an earlier
 failed load left the FPGA in a state where nothing runs, unplug the board for ~30 s.
 
